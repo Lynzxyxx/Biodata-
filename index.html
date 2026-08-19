@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Biodata - Sayaa</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    
+    <style>
+        /* ========== RESET & BASE ========== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0a0a0a;
+            color: #ffffff;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* ========== ANIMASI BACKGROUND ========== */
+        .bg-gradient-animate {
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a0a2e 25%, #2d1b4e 50%, #1a0a2e 75%, #0a0a0a 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* ========== ANIMASI BINTANG ========== */
+        .stars {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .star {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle var(--duration) ease-in-out infinite alternate;
+        }
+
+        @keyframes twinkle {
+            0% { opacity: 0.2; transform: scale(0.8); }
+            100% { opacity: 1; transform: scale(1.2); }
+        }
+
+        /* ========== GLASSMORPHISM CARD ========== */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 24px;
+            padding: 32px;
+            transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .glass-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 30% 30%, rgba(108, 99, 255, 0.03), transparent 70%);
+            pointer-events: none;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(108, 99, 255, 0.2);
+            box-shadow: 0 12px 48px rgba(108, 99, 255, 0.08);
+        }
+
+        /* ========== PROFIL PICTURE ========== */
+        .profile-img {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid rgba(108, 99, 255, 0.6);
+            box-shadow: 0 0 60px rgba(108, 99, 255, 0.2);
+            transition: all 0.6s ease;
+        }
+
+        .profile-img:hover {
+            transform: scale(1.05) rotate(-2deg);
+            border-color: #6C63FF;
+            box-shadow: 0 0 80px rgba(108, 99, 255, 0.4);
+        }
+
+        .profile-ring {
+            position: absolute;
+            inset: -8px;
+            border-radius: 50%;
+            border: 2px solid transparent;
+            background: conic-gradient(from 0deg, #6C63FF, #a78bfa, #6C63FF) border-box;
+            -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            animation: spin 6s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* ========== COLOR DOT ========== */
+        .color-dot {
+            display: inline-block;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            vertical-align: middle;
+            margin-left: 8px;
+            transition: all 0.3s ease;
+        }
+
+        /* ========== ICON BOX ========== */
+        .icon-box {
+            background: rgba(108, 99, 255, 0.08);
+            border: 1px solid rgba(108, 99, 255, 0.12);
+            border-radius: 16px;
+            padding: 20px;
+            text-align: center;
+            transition: all 0.4s ease;
+            cursor: default;
+        }
+
+        .icon-box:hover {
+            background: rgba(108, 99, 255, 0.15);
+            transform: translateY(-4px);
+            border-color: rgba(108, 99, 255, 0.3);
+            box-shadow: 0 8px 24px rgba(108, 99, 255, 0.1);
+        }
+
+        .icon-box .icon {
+            font-size: 32px;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        /* ========== SOCIAL BUTTONS ========== */
+        .social-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 32px;
+            border-radius: 50px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            color: #e6edf3;
+            text-decoration: none;
+            transition: all 0.4s ease;
+            font-weight: 600;
+            font-size: 15px;
+            min-width: 160px;
+            justify-content: center;
+        }
+
+        .social-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 32px rgba(108, 99, 255, 0.15);
+        }
+
+        .social-btn.instagram {
+            background: linear-gradient(135deg, rgba(225, 48, 108, 0.12), rgba(253, 200, 69, 0.08));
+            border-color: rgba(225, 48, 108, 0.25);
+        }
+
+        .social-btn.instagram:hover {
+            background: linear-gradient(135deg, rgba(225, 48, 108, 0.25), rgba(253, 200, 69, 0.15));
+            border-color: #e1306c;
+            box-shadow: 0 8px 32px rgba(225, 48, 108, 0.25);
+        }
+
+        .social-btn.tiktok {
+            background: linear-gradient(135deg, rgba(0, 0, 0, 0.3), rgba(255, 255, 255, 0.05));
+            border-color: rgba(255, 255, 255, 0.15);
+        }
+
+        .social-btn.tiktok:hover {
+            background: linear-gradient(135deg, rgba(0, 0, 0, 0.5), rgba(255, 255, 255, 0.1));
+            border-color: #ffffff;
+            box-shadow: 0 8px 32px rgba(255, 255, 255, 0.1);
+        }
+
+        .social-btn i {
+            font-size: 24px;
+        }
+
+        .social-btn.instagram i {
+            color: #e1306c;
+        }
+
+        .social-btn.tiktok i {
+            color: #ffffff;
+        }
+
+        /* ========== SCROLLBAR ========== */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0a0a0a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #6C63FF;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #5a52d5;
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 640px) {
+            .glass-card {
+                padding: 20px;
+                border-radius: 16px;
+            }
+            .profile-img {
+                width: 120px;
+                height: 120px;
+            }
+            .social-btn {
+                padding: 12px 20px;
+                font-size: 14px;
+                min-width: 140px;
+                width: 100%;
+            }
+        }
+
+        /* ========== ANIMASI FADE IN ========== */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in:nth-child(2) { animation-delay: 0.15s; }
+        .fade-in:nth-child(3) { animation-delay: 0.3s; }
+        .fade-in:nth-child(4) { animation-delay: 0.45s; }
+
+        /* ========== SECTION TITLE ========== */
+        .section-title {
+            font-size: 20px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #a78bfa, #6C63FF);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-title i {
+            -webkit-text-fill-color: initial;
+            color: #6C63FF;
+        }
+
+        /* ========== BADGE ========== */
+        .badge {
+            display: inline-block;
+            padding: 6px 16px;
+            border-radius: 50px;
+            background: rgba(108, 99, 255, 0.12);
+            border: 1px solid rgba(108, 99, 255, 0.15);
+            font-size: 13px;
+            font-weight: 500;
+            color: #c4b5fd;
+            transition: all 0.3s ease;
+        }
+
+        .badge:hover {
+            background: rgba(108, 99, 255, 0.2);
+            transform: scale(1.02);
+        }
+
+        /* ========== STATS ========== */
+        .stat-item {
+            text-align: center;
+            padding: 16px;
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+        }
+
+        .stat-item .number {
+            font-size: 28px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #a78bfa, #6C63FF);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-item .label {
+            font-size: 12px;
+            color: #8b949e;
+            margin-top: 4px;
+        }
+
+        /* ========== INFO LIST ========== */
+        .info-row {
+            display: flex;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+        }
+
+        .info-row:last-child {
+            border-bottom: none;
+        }
+
+        .info-label {
+            width: 140px;
+            color: #8b949e;
+            font-size: 14px;
+            font-weight: 500;
+            flex-shrink: 0;
+        }
+
+        .info-value {
+            color: #e6edf3;
+            font-size: 15px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        @media (max-width: 640px) {
+            .info-row {
+                flex-direction: column;
+                gap: 4px;
+                padding: 10px 0;
+            }
+            .info-label {
+                width: 100%;
+                font-size: 12px;
+                color: #6b7280;
+            }
+            .info-value {
+                font-size: 14px;
+            }
+        }
+
+        /* ========== NAVBAR ========== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 50;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .navbar-container {
+            max-width: 72rem;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 64px;
+        }
+
+        .navbar-brand {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #a78bfa, #6C63FF);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .navbar-links {
+            display: none;
+            gap: 1.5rem;
+        }
+
+        .navbar-links a {
+            color: #9ca3af;
+            text-decoration: none;
+            font-size: 0.875rem;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .navbar-links a:hover {
+            color: #a78bfa;
+        }
+
+        .navbar-status {
+            font-size: 0.75rem;
+            padding: 0.375rem 0.75rem;
+            border-radius: 9999px;
+            background: rgba(108, 99, 255, 0.15);
+            border: 1px solid rgba(108, 99, 255, 0.25);
+            color: #c4b5fd;
+        }
+
+        .navbar-status i {
+            color: #34d399;
+            font-size: 6px;
+            margin-right: 6px;
+            vertical-align: middle;
+        }
+
+        @media (min-width: 768px) {
+            .navbar-links {
+                display: flex;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Background Gradient -->
+    <div class="bg-gradient-animate"></div>
+
+    <!-- Bintang-bintang -->
+    <div class="stars" id="stars"></div>
+
+    <!-- ============ NAVBAR ============ -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <span class="navbar-brand">✨ Biodata</span>
+            <div class="navbar-links">
+                <a href="#tentang">Tentang</a>
+                <a href="#kesukaan">Kesukaan</a>
+                <a href="#kontak">Kontak</a>
+            </div>
+            <span class="navbar-status">
+                <i class="fas fa-circle"></i> Online
+            </span>
+        </div>
+    </nav>
+
+    <!-- ============ MAIN CONTENT ============ -->
+    <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-16">
+
+        <!-- ======== PROFIL SECTION ======== -->
+        <section class="text-center mb-12 fade-in">
+            <div class="relative inline-block">
+                <div class="profile-ring"></div>
+                <img 
+                    id="fotoProfil" 
+                    src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Crect width='200' height='200' fill='%236C63FF'/%3E%3Ctext x='100' y='120' font-size='80' text-anchor='middle' fill='white' font-family='Arial'%3E👤%3C/text%3E%3C/svg%3E"
+                    alt="Foto Profil" 
+                    class="profile-img"
+                />
+            </div>
+            
+            <h1 id="namaLengkap" class="text-4xl md:text-5xl font-extrabold mt-6 bg-gradient-to-r from-purple-400 via-pink-400 to-purple-400 bg-clip-text text-transparent">
+                Gilang Ramadhan 
+            </h1>
+            
+            <p class="text-gray-400 mt-2 text-lg flex items-center justify-center gap-2 flex-wrap">
+                <i class="fas fa-calendar-alt text-purple-400"></i>
+                <span id="tanggalLahir">16 Juli 2011</span>
+                <span class="w-px h-4 bg-gray-700 mx-2 hidden sm:inline"></span>
+                <i class="fas fa-map-pin text-pink-400"></i>
+                <span>Indonesia</span>
+            </p>
+
+            <div class="flex flex-wrap justify-center gap-3 mt-5">
+                <span class="badge">
+                    <i class="fas fa-heart text-pink-400 mr-1.5"></i>
+                    Warna: <span id="warnaKesukaan">#8B0000</span>
+                    <span id="warnaDot" class="color-dot" style="background:#6C63FF;"></span>
+                </span>
+                <span class="badge">
+                    <i class="fas fa-star text-yellow-400 mr-1.5"></i>
+                    Cita-cita: <span id="citaCita">Fullstack Developer</span>
+                </span>
+                <span class="badge">
+                    <i class="fas fa-code text-blue-400 mr-1.5"></i>
+                    <span id="statusText">✨ Selalu Belajar</span>
+                </span>
+            </div>
+        </section>
+
+        <!-- ======== STATS ======== -->
+        <section class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-12 fade-in">
+            <div class="stat-item">
+                <div class="number" id="statHobi">3</div>
+                <div class="label">Hobi</div>
+            </div>
+            <div class="stat-item">
+                <div class="number" id="statPelajaran">3</div>
+                <div class="label">Pelajaran Favorit</div>
+            </div>
+            <div class="stat-item">
+                <div class="number" id="statEkstra">2</div>
+                <div class="label">Ekstrakurikuler</div>
+            </div>
+            <div class="stat-item">
+                <div class="number" id="statProject">2</div>
+                <div class="label">Proyek</div>
+            </div>
+        </section>
+
+        <!-- ======== TENTANG SAYA ======== -->
+        <section id="tentang" class="glass-card mb-8 fade-in">
+            <h2 class="section-title">
+                <i class="fas fa-user"></i> Tentang Saya
+            </h2>
+            <div class="space-y-1">
+                <div class="info-row">
+                    <span class="info-label"><i class="fas fa-user text-purple-400 mr-2"></i> Nama Lengkap</span>
+                    <span id="tentangNama" class="info-value">Gilang Ramadhan</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label"><i class="fas fa-calendar text-purple-400 mr-2"></i> Tanggal Lahir</span>
+                    <span id="tentangTanggal" class="info-value">16 Juli 2011</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label"><i class="fas fa-heart text-pink-400 mr-2"></i> Hobi</span>
+                    <span id="tentangHobi" class="info-value">Coding - bermain voli - bermain catur - bersepeda</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label"><i class="fas fa-palette text-purple-400 mr-2"></i> Warna Kesukaan</span>
+                    <span id="tentangWarna" class="info-value">
+                        #8B0000
+                        <span class="color-dot" style="background:#6C63FF;"></span>
+                    </span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label"><i class="fas fa-star text-yellow-400 mr-2"></i> Cita-cita</span>
+                    <span id="tentangCita" class="info-value">Fullstack Developer</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ======== KESUKAAN ======== -->
+        <section id="kesukaan" class="glass-card mb-8 fade-in">
+            <h2 class="section-title">
+                <i class="fas fa-heart"></i> Kesukaan
+            </h2>
+            <div class="grid md:grid-cols-3 gap-4">
+                <div class="icon-box">
+                    <span class="icon">📚</span>
+                    <p class="text-gray-400 text-xs font-medium uppercase tracking-wider">Pelajaran Kesukaan</p>
+                    <p id="pelajaranKesukaan" class="font-semibold text-white mt-1">Matematika - Informatika - Pjok</p>
+                </div>
+                <div class="icon-box">
+                    <span class="icon">⚽</span>
+                    <p class="text-gray-400 text-xs font-medium uppercase tracking-wider">Ekstrakurikuler</p>
+                    <p id="ekstrakurikulerKesukaan" class="font-semibold text-white mt-1">Voli - Badminton</p>
+                </div>
+                <div class="icon-box">
+                    <span class="icon">⭐</span>
+                    <p class="text-gray-400 text-xs font-medium uppercase tracking-wider">Cita-cita</p>
+                    <p id="citaCitaKesukaan" class="font-semibold text-white mt-1">Fullstack Developer</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ======== KONTAK ======== -->
+        <section id="kontak" class="glass-card fade-in">
+            <h2 class="section-title">
+                <i class="fas fa-envelope"></i> Kontak & Sosial Media
+            </h2>
+            <p class="text-gray-400 text-sm mb-5">Follow dan hubungi saya di platform di bawah ini 👇</p>
+            <div class="flex flex-wrap gap-4 justify-center">
+                <a href="https://instagram.com/lang.87788" target="_blank" class="social-btn instagram">
+                    <i class="fab fa-instagram"></i>
+                    Instagram
+                </a>
+                <a href="https://tiktok.com/@ryuuuuuuuu82" target="_blank" class="social-btn tiktok">
+                    <i class="fab fa-tiktok"></i>
+                    TikTok
+                </a>
+            </div>
+            <p class="text-center text-gray-600 text-sm mt-8">
+                © 2026 — Dibuat dengan <i class="fas fa-heart text-pink-400"></i> oleh Gilang Ramadhan 
+            </p>
+        </section>
+
+    </main>
+
+    <!-- ============ JAVASCRIPT ============ -->
+    <script>
+        // ============================================================
+        // 1. BINTANG-BINTANG DI BACKGROUND
+        // ============================================================
+        (function createStars() {
+            const starsContainer = document.getElementById('stars');
+            const count = 120;
+
+            for (let i = 0; i < count; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.setProperty('--duration', (2 + Math.random() * 4) + 's');
+                star.style.animationDelay = (Math.random() * 4) + 's';
+                star.style.width = (1 + Math.random() * 2) + 'px';
+                star.style.height = star.style.width;
+                starsContainer.appendChild(star);
+            }
+        })();
+
+        // ============================================================
+        // 2. DATA BIODATA
+        // ============================================================
+        const biodata = {
+            // === IDENTITAS DIRI ===
+            nama: 'Gilang Ramadhan',
+            tanggalLahir: '2011-07-16',     // Format: YYYY-MM-DD
+            hobi: 'Membaca, Menulis, Coding',
+            warnaKesukaan: '#8B0000',       // Kode warna HEX
+            citaCita: 'Fullstack Developer',
+            
+            // === KESUKAAN ===
+            pelajaranKesukaan: 'Matematika - Informatika - Pjok',
+            ekstrakurikulerKesukaan: 'Voli - badminton',
+            
+            // === LAINNYA ===
+            foto: '',                       // Kosongkan untuk icon default, atau isi URL gambar
+            status: '✨ Selalu Belajar',
+            lokasi: 'Indonesia',
+            
+            // === STATS ===
+            stats: {
+                hobi: '4',
+                pelajaran: '2',
+                ekstra: '2',
+                project: '2+'
+            },
+            
+            // === SOSIAL MEDIA (ISI LINK KAMU) ===
+            sosial: {
+                instagram: 'https://www.instagram.com/lang.87788',   // Ganti dengan username IG kamu
+                tiktok: 'https://vm.tiktok.com/ryuuuuuuuu82'         // Ganti dengan username TikTok kamu
+            }
+        };
+
+        // ============================================================
+        // 3. FUNGSI FORMAT TANGGAL
+        // ============================================================
+        function formatTanggal(dateStr) {
+            if (!dateStr) return '—';
+            const date = new Date(dateStr);
+            if (isNaN(date)) return dateStr;
+            return date.toLocaleDateString('id-ID', {
+                day: 'numeric',
+                month: 'long',
+                year: 'numeric'
+            });
+        }
+
+        // ============================================================
+        // 4. RENDER DATA KE HTML
+        // ============================================================
+        function renderBiodata() {
+            const b = biodata;
+
+            // === Nama ===
+            document.getElementById('namaLengkap').textContent = b.nama;
+            document.getElementById('tentangNama').textContent = b.nama;
+
+            // === Tanggal Lahir ===
+            const tglFormatted = formatTanggal(b.tanggalLahir);
+            document.getElementById('tanggalLahir').textContent = tglFormatted;
+            document.getElementById('tentangTanggal').textContent = tglFormatted;
+
+            // === Hobi ===
+            document.getElementById('tentangHobi').textContent = b.hobi;
+
+            // === Warna ===
+            document.getElementById('warnaKesukaan').textContent = b.warnaKesukaan;
+            document.getElementById('tentangWarna').innerHTML = `
+                ${b.warnaKesukaan}
+                <span class="color-dot" style="background:${b.warnaKesukaan};"></span>
+            `;
+            document.getElementById('warnaDot').style.background = b.warnaKesukaan;
+
+            // === Cita-cita ===
+            document.getElementById('citaCita').textContent = b.citaCita;
+            document.getElementById('citaCitaKesukaan').textContent = b.citaCita;
+            document.getElementById('tentangCita').textContent = b.citaCita;
+
+            // === Pelajaran ===
+            document.getElementById('pelajaranKesukaan').textContent = b.pelajaranKesukaan;
+
+            // === Ekstrakurikuler ===
+            document.getElementById('ekstrakurikulerKesukaan').textContent = b.ekstrakurikulerKesukaan;
+
+            // === Status ===
+            document.getElementById('statusText').textContent = b.status;
+
+            // === Stats ===
+            document.getElementById('statHobi').textContent = b.stats.hobi;
+            document.getElementById('statPelajaran').textContent = b.stats.pelajaran;
+            document.getElementById('statEkstra').textContent = b.stats.ekstra;
+            document.getElementById('statProject').textContent = b.stats.project;
+
+            // === Foto Profil ===
+            if (b.foto) {
+                document.getElementById('fotoProfil').src = b.foto;
+            }
+
+            // === Sosial Media (Instagram & TikTok) ===
+            const socialLinks = document.querySelectorAll('.social-btn');
+            const socialKeys = ['instagram', 'tiktok'];
+            socialLinks.forEach((link, index) => {
+                if (index < socialKeys.length) {
+                    const key = socialKeys[index];
+                    if (b.sosial[key]) {
+                        link.href = b.sosial[key];
+                    }
+                }
+            });
+        }
+
+        // ============================================================
+        // 5. JALANKAN SAAT HALAMAN SIAP
+        // ============================================================
+        document.addEventListener('DOMContentLoaded', renderBiodata);
+
+        console.log('✨ Biodata website loaded!');
+        console.log('📝 Ganti data di variabel biodata untuk mengupdate konten.');
+    </script>
+
+</body>
+</html>
